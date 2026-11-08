@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
-api_key="https://random-word-api.herokuapp.com/word?number=5"
+api_key="https://random-word-api.herokuapp.com/word?number=10"
 
 # word =["keep","humble","curiosity","optimal","efficient"]
 check=0
@@ -13,20 +13,46 @@ new_words = []
 def check_previousword():
    while len(new_words)<5:
     response =requests.get(api_key)
-    word =response.json()
-    for w in word:
+    word =new_words_from_openapi()
+    for w in word["simple_words"]:
         if w not in data and w not in new_words : # te word should not in data and shoulc not in new_words
             new_words.append(w)
-            if len(new_words)==5:
-                break
+            
+
+    for v in word["intermediate_words"]:
+        if v not in  data and v not in new_words:
+            new_words.append(v)
+   
+           
    return new_words
+
+def new_words_from_openapi():
+        openai_api_key = os.getenv("OPENAI_KEY")
+        message=[
+    {
+        "role":"system",
+        "content":"You are an English vocabulary teacher."
+    },
+    {
+        "role":"user",
+        "content":"Give me 3 simple and 2 intermediate English words,no rare,archaic"
+        ",technical or highly specialized words,return only valid json "
+    }
+]
+        openai=OpenAI(api_key=openai_api_key)
+        response2=openai.chat.completions.create(model="gpt-4o-mini",messages=message,response_format={"type":'json_object'})
+        return json.loads(response2.choices[0].message.content)
+
+
+
 
 
 def toget_meaning(word):
     openai_api_key = os.getenv("OPENAI_KEY")
-    message=[{"role":"system","content":"you are an english vocabulary teacher that provide"
-    "meaning ,part of speech and example"},
-    {"role":"user","content":f"give meaing on this {word}"}]
+    message=[{"role":"system","content":"you are an english vocabulary teacher.give short and simple answers.include only :\n1.Word\n2.Part of Speech\n3.Meaning in one simple sentence\n4.one example."
+    "meaning ,part of speech and example"}
+    ,
+    {"role":"user","content":f"give meaning of the word : {word}"}]
     openai=OpenAI(api_key=openai_api_key)
     response1=openai.chat.completions.create(model="gpt-4o-mini",messages=message)
     return response1.choices[0].message.content

@@ -14,6 +14,7 @@ import requests
 # print(response.status_code) 
 # print(word)
 # print(type(word))
+import json
 import os
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -41,6 +42,31 @@ def toget_meaning(word):
     openai=OpenAI(api_key=openai_api_key)
     response1=openai.chat.completions.create(model="gpt-4o-mini",messages=message)
     return response1.choices[0].message.content
-name ="curiosity"
-name1=toget_meaning(name)
-print(name1)
+def new_words_from_openapi():
+        openai_api_key = os.getenv("OPENAI_KEY")
+        message=[
+    {
+        "role":"system",
+        "content":"You are an English vocabulary teacher."
+    },
+    {
+        "role":"user",
+        "content":"Give me 3 simple and 2 intermediate English words,no rare,archaic"
+        ",technical or highly specialized words,return only valid json "
+    }
+]
+        openai=OpenAI(api_key=openai_api_key)
+        response2=openai.chat.completions.create(model="gpt-4o-mini",messages=message,response_format={"type":'json_object'},timeout=60.0)
+        return json.loads(response2.choices[0].message.content)
+
+
+
+def test_funct():
+    word=new_words_from_openapi()
+    print(word)
+    print(word["simple_words"])
+    print(word["intermediate_words"])
+# name ="curiosity"
+# name1=toget_meaning(name)
+# print(name1)
+test_funct()
