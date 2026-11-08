@@ -78,8 +78,8 @@ def check_wordIn_sentence(new_words,user_sentence):
     
     while new_words not in user_sentence:
         user_sentence=input(f"Try again ! your sentece is wrong use '{new_words}'in your sentence :")
-    print("Perfect your sentese is correct")
-    if check <len(new_words)-1:
+    print("Perfect your sentence is correct")
+    if check <len(new_words)-2:
         print("Now next word")
     return user_sentence
    
