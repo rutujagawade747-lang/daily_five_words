@@ -10,10 +10,40 @@ api_key="https://random-word-api.herokuapp.com/word?number=10"
 # word =["keep","humble","curiosity","optimal","efficient"]
 check=0
 new_words = []
+# words from api key 
+def new_words_from_openapi():
+        openai_api_key = os.getenv("OPENAI_KEY")
+        message=[
+    {
+        "role":"system",
+        "content":"You are an English vocabulary teacher."
+    },
+    {
+        "role":"user",
+        "content":"""
+    Give me 3 simple and 2 intermediate English words.
+    Avoid rare, archaic, technical or highly specialized words.
+
+    Return valid JSON in exactly this format:
+    {
+        "simple_words": ["word1", "word2", "word3"],
+        "intermediate_words": ["word4", "word5"]
+    }
+    """
+    }
+]
+        openai=OpenAI(api_key=openai_api_key)
+        response2=openai.chat.completions.create(model="gpt-4o-mini",messages=message,response_format={"type":'json_object'})
+        return json.loads(response2.choices[0].message.content)
+
+
 def check_previousword():
    while len(new_words)<5:
-    response =requests.get(api_key)
+    # response =requests.get(api_key)
     word =new_words_from_openapi()
+    
+    # print(word)
+    # print(type(word))
     for w in word["simple_words"]:
         if w not in data and w not in new_words : # te word should not in data and shoulc not in new_words
             new_words.append(w)
@@ -25,27 +55,7 @@ def check_previousword():
    
            
    return new_words
-
-def new_words_from_openapi():
-        openai_api_key = os.getenv("OPENAI_KEY")
-        message=[
-    {
-        "role":"system",
-        "content":"You are an English vocabulary teacher."
-    },
-    {
-        "role":"user",
-        "content":"Give me 3 simple and 2 intermediate English words,no rare,archaic"
-        ",technical or highly specialized words,return only valid json "
-    }
-]
-        openai=OpenAI(api_key=openai_api_key)
-        response2=openai.chat.completions.create(model="gpt-4o-mini",messages=message,response_format={"type":'json_object'})
-        return json.loads(response2.choices[0].message.content)
-
-
-
-
+# to get the meaning for the words 
 
 def toget_meaning(word):
     openai_api_key = os.getenv("OPENAI_KEY")
@@ -65,7 +75,6 @@ def toget_meaning(word):
         
     # print(meaning_data[0]["meanings"][0]["definitions"][0]["definition"])
   
-
 #to get the word 
 def word_s(new_words):
     print(f"Todays word is'{new_words[check]}' !!!")
@@ -73,14 +82,38 @@ def word_s(new_words):
     sentence=input(f"Enter the sentence that have the '{new_words[check]}':")
     return sentence
 
+
+# function to check grammer which users provide.
+def check_grammar(sentence):
+            openai_api_key = os.getenv("OPENAI_KEY")
+            message=[
+        {
+            "role":"system",
+            "content": "You are an English grammar teacher. Check the grammar of the given sentence. Correct any mistakes. If there are no mistakes, keep the original sentence unchanged. Explain mistakes in simple English and short . Return the result in valid JSON with the keys \n1.original_sentence, \n2.corrected_sentence, and\n 3.explanation."
+        },
+        {
+            "role":"user",
+            "content": f"Check the grammar of this sentence: {sentence}"
+        }
+    ]
+            openai=OpenAI(api_key=openai_api_key)
+            response3=openai.chat.completions.create(model="gpt-4o-mini",messages=message,response_format={"type":'json_object'})
+            return json.loads(response3.choices[0].message.content)
+
+
 # to check the word is there in sentence
 def check_wordIn_sentence(new_words,user_sentence):
     
     while new_words not in user_sentence:
-        user_sentence=input(f"Try again ! your sentece is wrong use '{new_words}'in your sentence :")
-    print("Perfect your sentence is correct")
+        user_sentence=input(f"Try again ! your sentence is wrong ,use '{new_words}'in your sentence :")
+    result =check_grammar(user_sentence)
+    print("Original Sentence:", result["original_sentence"])
+    print("Corrected Sentence:", result["corrected_sentence"])
+    print("Explanation:", result["explanation"])  
+    user_sentence=input(f"enter the correct sentence using {new_words}:")
+    # print(result)
     if check <len(new_words)-2:
-        print("Now next word")
+        print("\n Now next word")
     return user_sentence
    
 data={} # empty dict 
@@ -122,7 +155,8 @@ print(new_words)
 
 for check in range (5):
     user_sentence=word_s(new_words)
-    user_sentence=check_wordIn_sentence(new_words[check],user_sentence)  
+    user_sentence=check_wordIn_sentence(new_words[check],user_sentence) 
+    # check_grammar(user_sentence) 
     to_store_words() 
    
     

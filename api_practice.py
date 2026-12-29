@@ -59,6 +59,22 @@ def new_words_from_openapi():
         response2=openai.chat.completions.create(model="gpt-4o-mini",messages=message,response_format={"type":'json_object'},timeout=60.0)
         return json.loads(response2.choices[0].message.content)
 
+def check_grammar(sentence):
+            openai_api_key = os.getenv("OPENAI_KEY")
+            message=[
+        {
+            "role":"system",
+            "content":"You are an English vocabulary teacher,which checks the grammer of the user sentence .include \n Your Sentence :\n.Corrected Sentence.\nExplanation."
+        },
+        {
+            "role":"user",
+            "content":"you will check the user sentence and if the sentence has any grammmar mistake then tell the mistake and always asked to correct  "
+        }
+    ]
+            openai=OpenAI(api_key=openai_api_key)
+            response3=openai.chat.completions.create(model="gpt-4o-mini",messages=message,response_format={"type":'json_object'})
+            return json.loads(response3.choices[0].message.content)
+
 
 
 def test_funct():
