@@ -3,8 +3,8 @@ import requests
 import os
 from dotenv import load_dotenv
 from openai import OpenAI
-
-load_dotenv()
+if __name__ =="__main__":
+    load_dotenv()
 api_key="https://random-word-api.herokuapp.com/word?number=10"
 
 # word =["keep","humble","curiosity","optimal","efficient"]
@@ -162,4 +162,8 @@ for check in range (5):
     
 
 print(end_ofday())   
+
+
+
+
 
