@@ -3,8 +3,8 @@ import requests
 import os
 from dotenv import load_dotenv
 from openai import OpenAI
-if __name__ =="__main__":
-    load_dotenv()
+
+load_dotenv()
 api_key="https://random-word-api.herokuapp.com/word?number=10"
 
 # word =["keep","humble","curiosity","optimal","efficient"]
@@ -126,6 +126,7 @@ def to_store_words():
 
 #to get to know 
 def to_know_learned_words():
+   if os.path.exists("daily_words.json"): 
     with open("daily_words.json","r")as file:
         previous_words=json.load(file)
         data.update(previous_words)
@@ -134,7 +135,8 @@ def to_know_learned_words():
         for i,(word,sentence) in enumerate(data.items(), start=1):
             print(f"{i}.{word}")
             print(f" Sentence :{sentence}") 
-        
+   else:
+       print("No previously learned words found")   
 # data.items() gives you both the word (key) and sentence (value).
 # enumerate() adds numbering.
 
@@ -148,12 +150,13 @@ def end_ofday():
 
      
 # main part of code
-to_know_learned_words()
-new_words= check_previousword()
-print("\n The words for todays are :")
-print(new_words)
+if __name__ =="__main__":
+ to_know_learned_words()
+ new_words= check_previousword()
+ print("\n The words for todays are :")
+ print(new_words)
 
-for check in range (5):
+ for check in range (5):
     user_sentence=word_s(new_words)
     user_sentence=check_wordIn_sentence(new_words[check],user_sentence) 
     # check_grammar(user_sentence) 
@@ -161,7 +164,7 @@ for check in range (5):
    
     
 
-print(end_ofday())   
+ print(end_ofday())   
 
 
 
