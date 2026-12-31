@@ -1,34 +1,34 @@
 import streamlit as st 
-import main 
+import main
+import json 
+ 
 
-st.title("Daily five words")
-st.write("improve your english vocabulary every day!!")
 name =st.text_input("enter your name ")
-
-if name :
-    st.write(f"welcome {name}")
+st.title("Daily Words")
+st.write(f"Welcome back,{name}")
+st.write("improve your english vocabulary every day!!")
 
 if st.button("Start learning") :
-    st.success("Lets ;earn 5 new words todays!")
+    
+    main.to_know_learned_words()
+    
+    main.new_words=[]
+    st.session_state.words=main.check_previousword()
+    st.success("Lets learn 5 new words todays!")
 
-st.subheader("Today's vocabulary ")
-col1,col2,col3,col4,col5=st.columns(5)
-with col1:
-    st.subheader("1.curious")
+# st.write(st.session_state.words)
+days =2
+st.subheader(f"Here ae your 5 new Words for Day {days}")
 
-with col2:
-    st.subheader("2.efficient")  
-
-with col3:
-    st.subheader("3.humble")
-
-with col4:
-    st.subheader("4.rsilient")
-with col5:
-    st.subheader("5.optimal")    
-
+if "words" in st.session_state:
+    cols =st.columns(5)
+    for i,word in enumerate(st.session_state.words):
+        with cols[i]:
+         st.subheader(f"{i+1}.{word}")
+        
 
 st.header("Practice your word")
+
 st.title("curious")
 st.text("Meaning:eager to learn or known something ")
 st.text("Example:She is curious about aritificial intelligence  ")

@@ -140,6 +140,38 @@ def to_know_learned_words():
 # data.items() gives you both the word (key) and sentence (value).
 # enumerate() adds numbering.
 
+def load_progress():
+    with open("progress.json","r")as file:
+        progress_data=json.load(file)
+        return progress_data
+
+
+def save_progress(progress_data):
+    with open("progress.json","w")as file:
+        json.dump(progress_data,file) 
+
+
+def initialize_progress():
+    progress_data=load_progress()
+    if not progress_data:
+        progress_data ={
+                "current_day":1,
+                "days":{}
+            }
+        save_progress(progress_data)
+    return progress_data   
+
+def save_daily_words(progress_data,words):
+   new_days={
+        "words":words,
+        "completed_words":[],
+        "is_completed":False
+
+
+    }
+
+
+
   #for end of day       
 def end_ofday():
     bye= "\nThat is it for todays bye!! come tomorrow to do more 5 words"
