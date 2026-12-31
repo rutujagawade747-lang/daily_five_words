@@ -192,9 +192,11 @@ def save_daily_words(progress_data,words):
 def get_daily_words(progress_data):
     day_key=str(progress_data["current_day"])
     day=progress_data["days"]
-    current_dy=day[day_key]
-    return current_dy["words"]
-
+    if day_key in day:
+      current_dy=day[day_key]
+      return current_dy["words"]
+    else:
+        return []
   #for end of day       
 def end_ofday():
     bye= "\nThat is it for todays bye!! come tomorrow to do more 5 words"

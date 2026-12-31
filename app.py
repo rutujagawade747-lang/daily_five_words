@@ -1,7 +1,7 @@
 import streamlit as st 
 import main
 import json 
- 
+
 
 name =st.text_input("enter your name ")
 st.title("Daily Words")
@@ -9,23 +9,29 @@ st.write(f"Welcome back,{name}")
 st.write("improve your english vocabulary every day!!")
 
 if st.button("Start learning") :
+    progress_data=main.initialize_progress()
+    words= main.get_daily_words(progress_data)
+    if words:
+          cols =st.columns(5)
+          for i,word in enumerate(words):
+            with cols[i]:
+             st.subheader(f"{i+1}.{word}")
+    else:
+      words=main.check_previousword()
+      main.save_daily_words(progress_data,words)
+       
+    # main.get_daily_words
+    # main.to_know_learned_words()
     
-    main.to_know_learned_words()
-    
-    main.new_words=[]
-    st.session_state.words=main.check_previousword()
-    st.success("Lets learn 5 new words todays!")
+    # main.new_words=[]
+    # st.session_state.words=main.check_previousword()
+    # st.success("Lets learn 5 new words todays!")
 
 # st.write(st.session_state.words)
 days =2
 st.subheader(f"Here ae your 5 new Words for Day {days}")
 
-if "words" in st.session_state:
-    cols =st.columns(5)
-    for i,word in enumerate(st.session_state.words):
-        with cols[i]:
-         st.subheader(f"{i+1}.{word}")
-        
+      
 
 st.header("Practice your word")
 
