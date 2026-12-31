@@ -11,15 +11,17 @@ st.write("improve your english vocabulary every day!!")
 if st.button("Start learning") :
     progress_data=main.initialize_progress()
     words= main.get_daily_words(progress_data)
-    if words:
-          cols =st.columns(5)
-          for i,word in enumerate(words):
-            with cols[i]:
-             st.subheader(f"{i+1}.{word}")
-    else:
+    if not words:
       words=main.check_previousword()
       main.save_daily_words(progress_data,words)
-       
+
+
+    st.subheader(f"Here are your 5 new Words for Day {progress_data['current_day']}")   
+    cols =st.columns(5)
+    for i,word in enumerate(words):
+            with cols[i]:
+             st.subheader(f"{i+1}.{word}")
+        
     # main.get_daily_words
     # main.to_know_learned_words()
     
@@ -28,8 +30,8 @@ if st.button("Start learning") :
     # st.success("Lets learn 5 new words todays!")
 
 # st.write(st.session_state.words)
-days =2
-st.subheader(f"Here ae your 5 new Words for Day {days}")
+
+
 
       
 
