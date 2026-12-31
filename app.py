@@ -16,12 +16,12 @@ if st.button("Start learning") :
       main.save_daily_words(progress_data,words)
 
 
-    st.subheader(f"Here are your 5 new Words for Day {progress_data['current_day']}")   
+    st.subheader(f"Here are your 5 new Words for Day {progress_data['current_day']}!")   
     cols =st.columns(5)
     for i,word in enumerate(words):
             with cols[i]:
              st.subheader(f"{i+1}.{word}")
-        
+st.button("Let's Start")                  
     # main.get_daily_words
     # main.to_know_learned_words()
     
