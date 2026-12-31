@@ -166,11 +166,34 @@ def save_daily_words(progress_data,words):
         "words":words,
         "completed_words":[],
         "is_completed":False
-
-
     }
+   days = progress_data["days"]
+   day_key = str(progress_data["current_day"])
+   days[day_key]=new_days
+   save_progress(progress_data)
 
-
+"""{
+    "current_day": 1,
+    "days": {
+        "1": {
+            "words": [
+                "curious",
+                "humble",
+                "efficient",
+                "optimal",
+                "confident"
+            ],
+            "completed_words": [],
+            "is_completed": false
+        }
+    }
+} this is what i am storing  inside progressdata 
+"""
+def get_daily_words(progress_data):
+    day_key=str(progress_data["current_day"])
+    day=progress_data["days"]
+    current_dy=day[day_key]
+    return current_dy["words"]
 
   #for end of day       
 def end_ofday():
